@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micah's Twisted Tattoo Co. | Layton, Utah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#080808;
+  --deep:#111111;
+  --surface:#181818;
+  --border:#2a2a2a;
+  --muted:#444;
+  --mid:#888;
+  --light:#c8c4bc;
+  --chalk:#f0ede8;
+  --white:#ffffff;
+  --blood:#8b1a1a;
+  --crimson:#b22222;
+  --rose:#c94040;
+  --accent:#c94040;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--chalk);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:700;
+  color:var(--white);text-decoration:none;
+  letter-spacing:0.02em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo .twist{color:var(--rose);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--mid);text-decoration:none;
+  font-size:0.78rem;letter-spacing:0.14em;
+  text-transform:uppercase;font-weight:500;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--rose)}
+.nav-book{
+  background:var(--rose);color:var(--white) !important;
+  padding:0.45rem 1.1rem;border-radius:1px;
+  font-weight:500 !important;
+  transition:background 0.2s !important;
+}
+.nav-book:hover{background:var(--crimson) !important}
+@media(max-width:680px){
+  .nav-links{display:none}
+  .mob-call{
+    display:block;
+    background:var(--rose);color:var(--white);
+    padding:0.4rem 0.9rem;border-radius:1px;
+    font-size:0.75rem;font-weight:500;
+    letter-spacing:0.1em;text-transform:uppercase;
+    text-decoration:none;
+  }
+}
+.mob-call{display:none}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  display:grid;grid-template-columns:1fr;
+  position:relative;overflow:hidden;
+  padding:0;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 30%, rgba(139,26,26,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(139,26,26,0.1) 0%, transparent 55%),
+    var(--void);
+}
+/* big decorative text */
+.hero-deco{
+  position:absolute;
+  bottom:-0.1em;right:-0.02em;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(7rem,28vw,18rem);
+  font-weight:900;font-style:italic;
+  color:rgba(255,255,255,0.028);
+  line-height:1;
+  user-select:none;pointer-events:none;
+  letter-spacing:-0.02em;
+}
+.hero-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 2rem 4rem;
+  min-height:100svh;
+}
+.hero-eyebrow{
+  font-family:'DM Sans',sans-serif;
+  font-size:0.72rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--rose);
+  margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:0.9rem;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose)}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,11vw,7rem);
+  line-height:0.95;font-weight:900;
+  color:var(--white);
+  margin-bottom:1.5rem;
+}
+h1 em{font-style:italic;color:var(--rose)}
+h1 .sub{display:block;font-size:0.42em;font-weight:700;letter-spacing:0.06em;color:var(--light);font-style:normal;margin-top:0.3em}
+.hero-p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-style:italic;
+  color:var(--mid);max-width:420px;
+  margin-bottom:2.5rem;line-height:1.65;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-red{
+  background:var(--rose);color:var(--white);
+  padding:0.9rem 2rem;border-radius:1px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:background 0.2s,transform 0.15s;
+}
+.btn-red:hover{background:var(--crimson);transform:translateY(-1px)}
+.btn-ghost{
+  border:1px solid var(--muted);color:var(--light);
+  padding:0.9rem 2rem;border-radius:1px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.82rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;display:inline-block;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
+.hero-pills{
+  display:flex;gap:1.5rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.pill-num{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;color:var(--rose);
+  line-height:1;
+}
+.pill-lbl{
+  font-size:0.68rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+  margin-top:0.2rem;font-weight:500;
+}
+
+/* ── MARQUEE ── */
+.marquee{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;padding:0.8rem 0;
+  background:var(--deep);position:relative;z-index:1;
+}
+.marquee-inner{
+  display:inline-block;white-space:nowrap;
+  animation:marq 25s linear infinite;
+}
+.marquee-inner span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;
+  color:var(--muted);padding:0 2.5rem;
+  letter-spacing:0.04em;
+}
+.marquee-inner span::before{content:'✦';margin-right:2.5rem;color:var(--blood);font-size:0.7rem}
+@keyframes marq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTION BASE ── */
+section{padding:5.5rem 2rem;position:relative;z-index:1}
+.s-tag{
+  font-size:0.7rem;letter-spacing:0.24em;
+  text-transform:uppercase;color:var(--rose);
+  margin-bottom:0.9rem;font-weight:500;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,3.8rem);
+  font-weight:900;line-height:0.97;
+  color:var(--white);margin-bottom:1.25rem;
+}
+h2 em{font-style:italic;color:var(--rose)}
+.rule{width:40px;height:1px;background:var(--rose);margin:1.5rem 0}
+.body-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;color:var(--mid);
+  max-width:520px;line-height:1.75;
+}
+
+/* ── ABOUT ── */
+.about{background:var(--deep)}
+.about::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:1px;background:linear-gradient(90deg,var(--rose),transparent);
+}
+.about-cols{
+  display:grid;grid-template-columns:1fr;
+  gap:3rem;margin-top:3rem;max-width:900px;
+}
+@media(min-width:700px){.about-cols{grid-template-columns:1fr 1fr}}
+.about-feat{
+  padding:2rem;
+  border:1px solid var(--border);
+  border-radius:2px;
+  background:rgba(255,255,255,0.02);
+  transition:border-color 0.25s;
+}
+.about-feat:hover{border-color:rgba(201,64,64,0.35)}
+.feat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:900;font-style:italic;
+  color:rgba(201,64,64,0.18);line-height:1;
+  margin-bottom:1rem;
+}
+.about-feat h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;
+  color:var(--chalk);margin-bottom:0.6rem;
+}
+.about-feat p{font-size:0.9rem;color:var(--mid);line-height:1.7}
+
+/* ── SERVICES ── */
+.services{background:var(--void)}
+.services-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:3rem;border-radius:2px;overflow:hidden;
+}
+@media(min-width:560px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.svc{
+  background:var(--void);
+  padding:2.25rem 2rem;
+  transition:background 0.25s;
+  cursor:default;
+}
+.svc:hover{background:var(--surface)}
+.svc-icon{
+  width:40px;height:40px;
+  border:1px solid var(--border);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.25rem;
+  transition:border-color 0.25s;
+}
+.svc:hover .svc-icon{border-color:var(--rose)}
+.svc-icon svg{width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:700;
+  color:var(--white);margin-bottom:0.5rem;
+}
+.svc p{font-size:0.87rem;color:var(--mid);line-height:1.65}
+
+/* ── ARTISTS ── */
+.artists{background:var(--deep)}
+.artists-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:2rem;margin-top:3rem;max-width:800px;
+}
+@media(min-width:640px){.artists-grid{grid-template-columns:1fr 1fr}}
+.artist-card{
+  border:1px solid var(--border);
+  border-radius:2px;overflow:hidden;
+  background:var(--surface);
+  transition:border-color 0.25s;
+}
+.artist-card:hover{border-color:rgba(201,64,64,0.4)}
+.artist-avatar{
+  height:200px;
+  background:linear-gradient(135deg,var(--surface) 0%,var(--border) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.artist-avatar::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 80%,rgba(201,64,64,0.12),transparent 70%);
+}
+.avatar-initials{
+  font-family:'Playfair Display',serif;
+  font-size:4rem;font-weight:900;font-style:italic;
+  color:rgba(201,64,64,0.25);
+  position:relative;z-index:1;
+}
+.artist-info{padding:1.5rem}
+.artist-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;font-weight:700;
+  color:var(--white);margin-bottom:0.2rem;
+}
+.artist-role{
+  font-size:0.72rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--rose);
+  font-weight:500;margin-bottom:0.75rem;
+}
+.artist-bio{font-size:0.88rem;color:var(--mid);line-height:1.65}
+.artist-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.artist-tag{
+  font-size:0.68rem;letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:0.25rem 0.65rem;
+  border:1px solid var(--border);
+  color:var(--mid);border-radius:1px;
+  font-weight:500;
+}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--void)}
+.reviews-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:1.25rem;margin-top:3rem;
+}
+@media(min-width:640px){.reviews-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.reviews-grid{grid-template-columns:repeat(3,1fr)}}
+.review-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;padding:1.75rem;
+  position:relative;
+  transition:border-color 0.25s;
+}
+.review-card:hover{border-color:rgba(201,64,64,0.3)}
+.review-card::before{
+  content:'\201C';
+  font-family:'Playfair Display',serif;
+  font-size:5rem;line-height:1;
+  color:rgba(201,64,64,0.12);
+  position:absolute;top:0.5rem;left:1.25rem;
+}
+.stars{display:flex;gap:3px;margin-bottom:1rem}
+.stars span{font-size:0.7rem;color:var(--rose)}
+.review-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;
+  color:var(--light);line-height:1.7;
+  margin-bottom:1.25rem;
+}
+.reviewer{
+  font-size:0.75rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--muted);
+  font-weight:500;
+}
+
+/* ── HOURS ── */
+.hours{background:var(--deep)}
+.hours-layout{
+  display:grid;grid-template-columns:1fr;
+  gap:2.5rem;margin-top:3rem;max-width:820px;
+}
+@media(min-width:640px){.hours-layout{grid-template-columns:1.1fr 0.9fr}}
+.hours-box,.contact-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;padding:2rem;
+}
+.hours-box h3,.contact-box h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:700;color:var(--white);
+  margin-bottom:1.5rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.hours-row{
+  display:flex;justify-content:space-between;
+  padding:0.45rem 0;font-size:0.88rem;color:var(--mid);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.hours-row:last-child{border:none}
+.hours-row .day{font-weight:500;color:var(--light)}
+.hours-row .time{color:var(--rose);font-weight:500}
+.closed{color:var(--muted) !important}
+.live-badge{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:rgba(40,160,80,0.1);border:1px solid rgba(40,160,80,0.25);
+  color:#5adb7a;font-size:0.7rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.25rem 0.8rem;border-radius:1px;margin-bottom:1.25rem;
+}
+.live-badge::before{
+  content:'';width:6px;height:6px;
+  background:#5adb7a;border-radius:50%;
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.contact-row{
+  display:flex;align-items:flex-start;gap:0.9rem;
+  padding:0.9rem 0;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.contact-row:last-of-type{border:none}
+.contact-row svg{width:17px;height:17px;stroke:var(--rose);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.contact-row a,.contact-row span{
+  color:var(--mid);font-size:0.9rem;
+  text-decoration:none;line-height:1.5;
+  transition:color 0.2s;
+}
+.contact-row a:hover{color:var(--rose)}
+
+/* ── MAP ── */
+.map-wrap{height:280px;filter:grayscale(80%) contrast(1.15);display:block}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+
+/* ── FOOTER ── */
+footer{
+  background:#040404;
+  border-top:1px solid var(--border);
+  padding:3.5rem 2rem 2rem;
+  position:relative;z-index:1;
+}
+.footer-inner{
+  display:flex;flex-direction:column;gap:2rem;
+  margin-bottom:2.5rem;
+}
+@media(min-width:640px){.footer-inner{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;
+  color:var(--white);text-decoration:none;
+  display:block;margin-bottom:0.5rem;
+}
+.footer-logo span{font-style:italic;color:var(--rose)}
+.footer-sub{font-size:0.82rem;color:var(--muted)}
+.footer-nav{display:flex;flex-direction:column;gap:0.5rem}
+.footer-nav a{
+  color:var(--muted);text-decoration:none;
+  font-size:0.85rem;transition:color 0.2s;
+}
+.footer-nav a:hover{color:var(--rose)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:1.5rem;
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+@media(min-width:640px){.footer-bottom{flex-direction:row;justify-content:space-between}}
+.footer-bottom p{font-size:0.75rem;color:var(--muted)}
+
+/* ── STICKY MOBILE ── */
+.sticky-mob{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:var(--rose);
+  color:var(--white);text-align:center;
+  padding:1rem;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;
+  transform:translateY(100%);
+  transition:transform 0.3s ease;
+}
+@media(max-width:640px){.sticky-mob{display:block}}
+
+/* ── FADE ── */
+.fade{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+.fade:nth-child(2){transition-delay:0.1s}
+.fade:nth-child(3){transition-delay:0.2s}
+.fade:nth-child(4){transition-delay:0.3s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Micah's <span class="twist">Twisted</span> Tattoo Co.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="tel:8015935976" class="nav-book">Book Now</a></li>
+  </ul>
+  <a href="tel:8015935976" class="mob-call">Call</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco">Twisted</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Davis County's First — Since 1998</div>
+    <h1>
+      Ink with
+      <em>Soul.</em>
+      <span class="sub">Micah's Twisted Tattoo Co. — Layton, Utah</span>
+    </h1>
+    <p class="hero-p">Where fine art meets skin. Custom tattoos and body piercing from artists who've been doing this since before most shops in the county existed.</p>
+    <div class="hero-btns">
+      <a href="tel:8015935976" class="btn-red">Call to Book</a>
+      <a href="#services" class="btn-ghost">See Services</a>
+    </div>
+    <div class="hero-pills">
+      <div>
+        <div class="pill-num">27+</div>
+        <div class="pill-lbl">Years Open</div>
+      </div>
+      <div>
+        <div class="pill-num">'98</div>
+        <div class="pill-lbl">Founded</div>
+      </div>
+      <div>
+        <div class="pill-num">#1</div>
+        <div class="pill-lbl">In Davis County</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">
+    <span>Custom Tattoos</span>
+    <span>Body Piercing</span>
+    <span>Cover-Ups</span>
+    <span>Fine Line</span>
+    <span>Traditional</span>
+    <span>Portraits</span>
+    <span>Established 1998</span>
+    <span>Layton Utah</span>
+    <span>Custom Tattoos</span>
+    <span>Body Piercing</span>
+    <span>Cover-Ups</span>
+    <span>Fine Line</span>
+    <span>Traditional</span>
+    <span>Portraits</span>
+    <span>Established 1998</span>
+    <span>Layton Utah</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="s-tag">Our Story</div>
+  <h2>Davis County's <em>Original</em><br>Tattoo Studio.</h2>
+  <div class="rule"></div>
+  <p class="body-text">Opened in March 1998, Micah's Twisted Tattoo Co. was the very first tattoo and body piercing studio in Davis County, Utah. Over 27 years later, we're still here — still creating, still pushing the craft forward.</p>
+  <div class="about-cols">
+    <div class="about-feat fade">
+      <div class="feat-num">30+</div>
+      <h3>Years Behind the Needle</h3>
+      <p>Micah has been tattooing professionally since 1991 and piercing since 1994. That's decades of technique, precision, and artistry refined on real skin.</p>
+    </div>
+    <div class="about-feat fade">
+      <div class="feat-num">All</div>
+      <h3>Styles, All Skill Levels</h3>
+      <p>Traditional, fine line, portraits, cover-ups, geometric — we do it all. Whether it's your first tattoo or your fiftieth, you're in the right hands.</p>
+    </div>
+    <div class="about-feat fade">
+      <div class="feat-num">★</div>
+      <h3>Praised for Precision</h3>
+      <p>Clients return year after year for our attention to detail, light touch, competitive pricing, and willingness to bring any vision to life exactly as imagined.</p>
+    </div>
+    <div class="about-feat fade">
+      <div class="feat-num">Safe</div>
+      <h3>Clean & Professional</h3>
+      <p>We maintain strict sanitary standards and professional practices so you can focus on the art — not the worry. Your safety is non-negotiable here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="s-tag">What We Do</div>
+  <h2>Tattoos. Piercings.<br><em>No Compromises.</em></h2>
+  <div class="rule"></div>
+  <p class="body-text">Every service we offer is backed by decades of hands-on experience. We listen, we design, we execute — to your exact vision.</p>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>Custom Tattoos</h3>
+      <p>Bring your idea, a sketch, or just a feeling. We'll design a piece that's uniquely yours and execute it with precision.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>Cover-Up Tattoos</h3>
+      <p>Old ink you regret? We specialize in creative cover-ups that transform old work into something you'll love to show off.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h3>All Styles</h3>
+      <p>Traditional, neo-trad, fine line, blackwork, portraits, watercolor — if it can be tattooed, we can do it.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Body Piercing</h3>
+      <p>Tongue, navel, nose, labret, nipples, ears, and more. Micah has been piercing professionally since 1994 — safe, fast, and precise.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <h3>Consultations</h3>
+      <p>Not sure what you want? Come in and talk to us. We provide multiple design variations and work until the concept is exactly right.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3>Touch-Ups</h3>
+      <p>Older work faded or needing a refresh? We offer touch-up services to keep your tattoos looking bold and vivid for years to come.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTS -->
+<section class="artists" id="artists">
+  <div class="s-tag">Meet the Artists</div>
+  <h2>Skilled Hands.<br><em>Dedicated Artists.</em></h2>
+  <div class="rule"></div>
+  <p class="body-text">Our artists bring decades of combined experience and a genuine passion for the craft to every single piece.</p>
+  <div class="artists-grid">
+    <div class="artist-card fade">
+      <div class="artist-avatar"><div class="avatar-initials">M</div></div>
+      <div class="artist-info">
+        <h3>Micah Langsholt</h3>
+        <div class="artist-role">Owner & Lead Artist</div>
+        <p class="artist-bio">Tattooing since 1991 and piercing since 1994, Micah is the founder of Davis County's first tattoo studio. Known for a light hand, creative design instincts, and some of the best cover-up work in northern Utah.</p>
+        <div class="artist-tags">
+          <span class="artist-tag">Cover-Ups</span>
+          <span class="artist-tag">Custom Design</span>
+          <span class="artist-tag">Piercing</span>
+          <span class="artist-tag">All Styles</span>
+        </div>
+      </div>
+    </div>
+    <div class="artist-card fade">
+      <div class="artist-avatar"><div class="avatar-initials">D</div></div>
+      <div class="artist-info">
+        <h3>Darin</h3>
+        <div class="artist-role">Senior Tattoo Artist</div>
+        <p class="artist-bio">Tattooing professionally since 1998, Darin has spent over 25 years honing his craft. Clients praise his professionalism, attention to detail, and ability to execute complex, large-scale work with confidence.</p>
+        <div class="artist-tags">
+          <span class="artist-tag">Large Pieces</span>
+          <span class="artist-tag">Traditional</span>
+          <span class="artist-tag">Black & Grey</span>
+          <span class="artist-tag">Detail Work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="s-tag">Client Words</div>
+  <h2>What People<br><em>Are Saying.</em></h2>
+  <div class="rule"></div>
+  <div class="reviews-grid">
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">Best work I have ever had. She did two cover-ups and an amazing ship on my arm. Light handed. Best prices. Best quality work in Utah. Worth every penny.</p>
+      <div class="reviewer">— Erika L.</div>
+    </div>
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">Very professional artists and staff, very clean and sanitary practices. No words could ever express the tattoo Micah and Alexander did for me. I love these people.</p>
+      <div class="reviewer">— Dave N.</div>
+    </div>
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">I showed up to my appointment and they had about 10 variations of my design. The tattoo was a third of what another shop quoted and was exactly what I wanted.</p>
+      <div class="reviewer">— Verified Client</div>
+    </div>
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">Micah is a wonderful artist and their customer service is fabulous! They always do amazing work. Micah tattooed most of my dad's body — her work is truly incredible.</p>
+      <div class="reviewer">— Birdeye Review</div>
+    </div>
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">Went to Micah to get a double nose piercing — in and out in 15 minutes. She did an amazing job. She has been piercing for over 23 years and she absolutely knows what she's doing.</p>
+      <div class="reviewer">— Yelp Review</div>
+    </div>
+    <div class="review-card fade">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">My husband and I got tattoos this past weekend by Darren. We had a great experience! He was super nice, professional, and did an amazing job. Highly recommend.</p>
+      <div class="reviewer">— Kathee C.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="hours" id="hours">
+  <div class="s-tag">Find Us</div>
+  <h2>Hours &amp; <em>Contact.</em></h2>
+  <div class="rule"></div>
+  <div class="hours-layout">
+    <div class="hours-box">
+      <div class="live-badge">Open Today</div>
+      <h3>Studio Hours</h3>
+      <div class="hours-row"><span class="day">Monday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Tuesday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Wednesday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Thursday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Friday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">12:00 PM – 7:00 PM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time closed">Closed</span></div>
+    </div>
+    <div class="contact-box">
+      <h3>Get In Touch</h3>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:8015935976">(801) 593-5976</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <a href="https://maps.google.com/?q=45+E+Gentile+St+Ste+6+Layton+UT+84041" target="_blank">45 E Gentile St, Suite 6<br>Layton, UT 84041</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        <a href="https://www.facebook.com/MicahsTwistedTattooCo/" target="_blank">Follow on Facebook</a>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <a href="https://www.instagram.com/tat2micah/" target="_blank">@tat2micah on Instagram</a>
+      </div>
+      <div style="margin-top:1.75rem">
+        <a href="tel:8015935976" class="btn-red" style="display:block;text-align:center;padding:0.85rem">Call (801) 593-5976</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3016.5!2d-111.97!3d41.062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x875282!2s45+E+Gentile+St+Ste+6%2C+Layton%2C+UT+84041!5e0!3m2!1sen!2sus!4v1617000000000!5m2!1sen!2sus" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Micah's Twisted Tattoo location"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="footer-logo">Micah's <span>Twisted</span> Tattoo Co.</a>
+      <p class="footer-sub">Davis County's original tattoo studio. Est. March 1998.</p>
+    </div>
+    <div class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#artists">Artists</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#hours">Hours & Contact</a>
+      <a href="https://www.facebook.com/MicahsTwistedTattooCo/" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/tat2micah/" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Micah's Twisted Tattoo Co. · 45 E Gentile St Suite 6, Layton, UT 84041 · (801) 593-5976</p>
+    <p>Crafted with care for a local legend.</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<a href="tel:8015935976" class="sticky-mob" id="stickyBtn">📞 Call to Book — (801) 593-5976</a>
+
+<script>
+const btn = document.getElementById('stickyBtn');
+window.addEventListener('scroll', () => {
+  btn.style.transform = window.scrollY > 350 ? 'translateY(0)' : 'translateY(100%)';
+});
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
